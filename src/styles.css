@@ -408,6 +408,7 @@ app-root { display: block; min-height: 100vh; }
 .footer-brand .brand-name { font-size: 11px; }
 .footer-note { color: #8b8e86; font-size: 9px; }
 .footer-note span { margin-left: 5px; color: #a6bd6a; }
+.footer-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .footer-links { display: flex; gap: 18px; }
 .footer-links a { color: #737770; font: 8px var(--mono); transition: color .2s ease; }
 
