@@ -1,0 +1,649 @@
+<div class="site-shell">
+  <div class="space-backdrop" aria-hidden="true">
+    <span class="star-layer star-layer-one"></span>
+    <span class="star-layer star-layer-two"></span>
+    <span class="nebula nebula-one"></span>
+    <span class="nebula nebula-two"></span>
+  </div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Saurabh Rane home" (click)="closeMenu()">
+      <span class="brand-mark">sr<span>.</span></span>
+      <span class="brand-name">Saurabh Rane</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" [class.is-open]="menuOpen()" aria-label="Main navigation">
+      <a href="#work" (click)="closeMenu()">Work</a>
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+      <a class="nav-cta" href="/saurabh-rane-resume.html" download="Saurabh-Rane-Resume.html">
+        Download résumé <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="hero-profile-row">
+          <span class="profile-photo-wrap">
+            <img class="profile-photo" src="/profile-photo.jpg" alt="Saurabh Rane" width="64" height="64" fetchpriority="high" />
+          </span>
+          <div class="eyebrow"><span class="status-dot"></span> SOFTWARE ENGINEER · AHMEDABAD, INDIA</div>
+        </div>
+        <h1>I build digital products that <span class="gradient-text">feel effortless.</span></h1>
+        <p class="hero-intro">
+          I’m Saurabh — a software engineer turning real-world problems into reliable, thoughtfully
+          crafted software.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#work">
+            Explore my work <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href="mailto:saurabh.rane.work@gmail.com">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="hero-footnote">
+          <span class="footnote-line"></span>
+          <span>Currently building at <strong>Hike POS</strong></span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-label="Animated AI tools orbit in a universe scene">
+        <div class="art-glow"></div>
+        <div class="art-grid"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="space-scene">
+          <div class="scene-nebula"></div>
+          <div class="scene-stars"></div>
+          <div class="scene-orbit scene-orbit-one"></div>
+          <div class="scene-orbit scene-orbit-two"></div>
+          <div class="scene-planet"></div>
+          <div class="scene-moon"></div>
+        </div>
+        <div class="integration-showcase hero-ai-showcase">
+          <div class="integration-heading">
+            <span>AI TOOLKIT</span>
+            <span>INTELLIGENCE IN ORBIT</span>
+          </div>
+          <div class="integration-orbit ai-tool-orbit" aria-label="AI tools and concepts">
+            <span class="integration-orbit-ring orbit-ring-outer"></span>
+            <span class="integration-orbit-ring orbit-ring-inner"></span>
+            <span class="integration-orbit-particle particle-a"></span>
+            <span class="integration-orbit-particle particle-b"></span>
+            <span class="integration-orbit-particle particle-c"></span>
+            @for (tool of aiTools; track tool.name; let index = $index) {
+              <button
+                class="integration-node"
+                [class.is-active]="activeAiTool() === index"
+                [style.--orbit-angle]="index * 72 + 'deg'"
+                [style.--brand-color]="tool.color"
+                [attr.aria-pressed]="activeAiTool() === index"
+                (click)="selectAiTool(index)"
+                [attr.aria-label]="tool.name + ', ' + tool.type"
+              >
+                <span class="integration-logo">
+                  @if (tool.logo) {
+                    <img
+                      [src]="tool.logo"
+                      [alt]="tool.name === 'Generative AI' ? 'Google Gemini logo' : 'Claude logo'"
+                    />
+                  } @else {
+                    @switch (tool.symbol) {
+                      @case ('chat') {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M5 5.75h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7l-5.5 3v-3H5a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2Z" />
+                          <path d="M7.5 10.5h9M7.5 13.5h6" />
+                        </svg>
+                      }
+                      @case ('agents') {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="3" />
+                          <circle cx="5" cy="6" r="2" />
+                          <circle cx="19" cy="6" r="2" />
+                          <circle cx="5" cy="18" r="2" />
+                          <circle cx="19" cy="18" r="2" />
+                          <path d="m7 7.5 3 3m7-3-3 3m-7 6.5 3-3m7 3-3-3" />
+                        </svg>
+                      }
+                      @case ('agentic') {
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M19.5 8A8 8 0 0 0 5 6l-1.5 2M4 4v4h4m-3.5 8A8 8 0 0 0 19 18l1.5-2M20 20v-4h-4" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                      }
+                    }
+                  }
+                </span>
+                <span class="integration-node-label">{{ tool.name }}</span>
+              </button>
+            }
+            <div class="integration-hub">
+              <span class="hub-pulse"></span>
+              <span class="hub-symbol">✳</span>
+              <strong>AI STUDIO</strong>
+              <small>IDEAS INTO ACTION</small>
+              <span class="hub-ai">CLAUDE · GENAI · AGENTS</span>
+            </div>
+          </div>
+          <div class="integration-detail ai-tool-detail" aria-live="polite">
+            <div class="integration-detail-top">
+              <span><i [style.--brand-color]="selectedAiTool().color"></i> {{ selectedAiTool().type }}</span>
+              <span>{{ (activeAiTool() + 1).toString().padStart(2, '0') }} / {{ aiTools.length }}</span>
+            </div>
+            <h4>{{ selectedAiTool().name }}</h4>
+            <p>{{ selectedAiTool().description }}</p>
+            <div class="integration-progress" aria-hidden="true">
+              <span [style.width.%]="((activeAiTool() + 1) / aiTools.length) * 100"></span>
+            </div>
+          </div>
+        </div>
+        <div class="art-index">AI / 01—05</div>
+      </div>
+
+      <a class="scroll-cue" href="#work"><span></span> SCROLL TO EXPLORE</a>
+    </section>
+
+    <section class="work-section section-wrap section-spacing" id="work">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-kicker"><span>01</span> SELECTED WORK</div>
+          <h2>Built to make<br /><span class="serif-accent">a difference.</span></h2>
+        </div>
+        <p class="section-description">
+          A few of the products and platform capabilities I’ve helped bring to life with thoughtful
+          engineering and a focus on the people using them.
+        </p>
+      </div>
+
+      <div class="work-toolbar">
+        <span class="work-count">FEATURED PROJECTS <span>({{ visibleProjects().length }})</span></span>
+        <div class="filter-list" aria-label="Filter projects">
+          @for (filter of filters; track filter) {
+            <button
+              type="button"
+              class="filter-button"
+              [class.is-active]="activeFilter() === filter"
+              [attr.aria-pressed]="activeFilter() === filter"
+              (click)="setFilter(filter)"
+            >
+              {{ filter }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="project-grid">
+        @for (project of visibleProjects(); track project.number) {
+          <article class="project-card">
+            <div class="project-visual" [class]="'project-visual ' + project.visual">
+              <div class="visual-grain"></div>
+              @if (project.visual === 'retail') {
+                <div class="retail-scene">
+                  <div class="retail-sidebar"><span class="mini-logo">h</span><i></i><i></i><i></i><i></i></div>
+                  <div class="retail-dashboard">
+                    <div class="mini-heading"><span>Good morning, team</span><b>•••</b></div>
+                    <div class="mini-stats">
+                      <i><small>SALES</small><strong>$2,840</strong></i>
+                      <i><small>ORDERS</small><strong>36</strong></i>
+                      <i><small>IN STORE</small><strong>12</strong></i>
+                    </div>
+                    <div class="mini-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="retail-order"><i>✓</i><span><strong>Sale complete</strong><small>Order #1048 · just now</small></span><b>$68.50</b></div>
+                  </div>
+                  <div class="retail-float"><span>↗</span><strong>All systems<br />working nicely.</strong></div>
+                  <div class="retail-receipt" aria-hidden="true"><i></i><i></i><i></i><b>✓</b></div>
+                </div>
+              } @else if (project.visual === 'payments') {
+                <div class="payment-scene">
+                  <div class="payment-ring ring-back"></div>
+                  <div class="payment-ring ring-front"></div>
+                  <div class="payment-terminal">
+                    <span class="terminal-screen"><i>PAYMENT</i><strong>$124.00</strong><b>Tap or insert card</b></span>
+                    <span class="terminal-slot"></span>
+                    <span class="terminal-contactless">)))</span>
+                  </div>
+                  <div class="payment-card">
+                    <span class="payment-card-brand">S R <i>•••• 2048</i></span>
+                    <span class="payment-card-chip"></span>
+                    <span class="payment-card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 2048</span>
+                    <span class="payment-card-name">SAURABH RANE</span>
+                  </div>
+                  <div class="payment-success"><span class="payment-check">✓</span><span><strong>Payment successful</strong><small>Secure tokenized checkout</small></span></div>
+                  <div class="payment-chip">CARD TOKENIZED <span>✳</span></div>
+                </div>
+              } @else {
+                <div class="field-scene">
+                  <div class="field-sun"></div>
+                  <div class="field-land land-one"></div>
+                  <div class="field-land land-two"></div>
+                  <div class="field-phone">
+                    <span class="phone-speaker"></span><span class="phone-label">FIELD WORK · TODAY</span>
+                    <span class="phone-notice"><i>•</i> New work assigned <b>NOW</b></span>
+                    <i><b>✓</b><span>Site inspection</span><small>COMPLETE</small></i>
+                    <i><b>✓</b><span>Issue resolved</span><small>COMPLETE</small></i>
+                    <i><b>↻</b><span>Schedule update</span><small>SYNCING</small></i>
+                    <i><b>↑</b><span>Evidence upload</span><small>READY</small></i>
+                  </div>
+                  <span class="field-star">✳</span>
+                  <span class="field-activity activity-inspection"><i>✓</i> Inspection done</span>
+                  <span class="field-activity activity-issue"><i>↗</i> Issue resolved</span>
+                  <span class="field-activity activity-schedule"><i>↻</i> Schedule synced</span>
+                  <span class="field-activity activity-evidence"><i>↑</i> Evidence uploaded</span>
+                  <span class="field-sync"><i></i> TEAM IN SYNC</span>
+                </div>
+              }
+              <span class="project-number">{{ project.number }}</span>
+              <span class="project-open" aria-hidden="true">↗</span>
+            </div>
+            <div class="project-details">
+              <div class="project-title-row">
+                <h3>{{ project.title }}</h3>
+                <span class="project-category">{{ project.category }}</span>
+              </div>
+              <p>{{ project.description }}</p>
+              <div class="tag-list">
+                @for (tag of project.tags; track tag) {
+                  <span>{{ tag }}</span>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+      <p class="work-note"><span>✳</span> Work shown reflects product areas and capabilities I’ve contributed to as part of collaborative teams.</p>
+    </section>
+
+    <section class="about-section section-wrap section-spacing" id="about">
+      <div class="about-visual">
+        <div class="about-orb orb-large"></div>
+        <div class="about-orb orb-small"></div>
+        <div class="about-graphic">
+          <span class="graphic-cross cross-a">✳</span>
+          <span class="graphic-cross cross-b">✦</span>
+          <span class="graphic-label">CURIOSITY<br />IN / BUILD</span>
+          <span class="graphic-ring"></span>
+          <span class="graphic-dot"></span>
+        </div>
+        <span class="about-image-note">A LITTLE LOGIC. A LOT OF CARE.</span>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow section-kicker"><span>02</span> A BIT ABOUT ME</div>
+        <h2>Good software<br />starts with <span class="serif-accent">curiosity.</span></h2>
+        <p>
+          I’m a software engineer with experience building backend applications, REST APIs, and
+          cloud-based products. I enjoy getting to the heart of a problem and shaping a solution
+          that’s dependable, clear, and genuinely useful.
+        </p>
+        <p>
+          Most days you’ll find me working across ASP.NET Core, C#, Angular, and databases — or
+          exploring a better way to make the next feature feel simple.
+        </p>
+        <div class="about-facts">
+          <div><span>BASED IN</span><strong>Ahmedabad, India</strong></div>
+          <div><span>EDUCATION</span><strong>M.Sc. Computer Science</strong></div>
+        </div>
+        <a class="inline-link" href="/saurabh-rane-resume.html" download="Saurabh-Rane-Resume.html">
+          A little more about my journey <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="skills-section section-wrap section-spacing">
+      <div class="skills-intro">
+        <div class="eyebrow section-kicker"><span>03</span> MY TOOLKIT</div>
+        <h2>Tools I use<br /><span class="serif-accent">to make things work.</span></h2>
+        <p>Practical tools, a curious mindset, and a steady focus on building things that last.</p>
+      </div>
+      <div class="skills-grid">
+        @for (group of skillGroups; track group.label; let index = $index) {
+          <div class="skill-group">
+            <span class="skill-index">0{{ index + 1 }}</span>
+            <h3>{{ group.label }}</h3>
+            <div class="skill-pills">
+              @for (skill of group.skills; track skill) {
+                <span>{{ skill }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="experience-section section-wrap section-spacing" id="experience">
+      <div class="section-heading experience-heading">
+        <div>
+          <div class="eyebrow section-kicker"><span>04</span> THE JOURNEY SO FAR</div>
+          <h2>Learning by<br /><span class="serif-accent">building.</span></h2>
+        </div>
+        <p class="section-description">
+          Growing through collaboration, real production challenges, and a lot of thoughtful problem
+          solving.
+        </p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="timeline-date">MAY 2026 — PRESENT<span>AHMEDABAD, INDIA</span></div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-content">
+            <div class="role-heading"><div><h3>Software Engineer</h3><span>Hike POS</span></div><span class="current-badge"><i></i> CURRENT</span></div>
+            <p>
+              Developing features for a cloud-based retail platform with Angular, ASP.NET Core, and
+              MySQL. Working on third-party integrations, production troubleshooting, and
+              performance improvements alongside cross-functional Agile teams.
+            </p>
+            <div class="tag-list"><span>Angular</span><span>ASP.NET Core</span><span>Entity Framework</span><span>MySQL</span></div>
+            <div class="integration-showcase">
+              <div class="integration-heading">
+                <span>INTEGRATIONS</span>
+                <span>ACCOUNTING · COMMERCE · INVENTORY</span>
+              </div>
+              <p>
+                Explore the platforms that connect point-of-sale, online stores, accounting, and inventory.
+              </p>
+              <div class="integration-orbit partner-orbit" aria-label="Accounting, commerce, and inventory integrations">
+                <span class="integration-orbit-ring orbit-ring-outer"></span>
+                <span class="integration-orbit-ring orbit-ring-inner"></span>
+                <span class="integration-orbit-particle particle-a"></span>
+                <span class="integration-orbit-particle particle-b"></span>
+                <span class="integration-orbit-particle particle-c"></span>
+                @for (integration of integrations; track integration.name; let index = $index) {
+                  <button
+                    class="integration-node"
+                    [class.is-active]="activeIntegration() === index"
+                    [style.--orbit-angle]="index * 45 + 'deg'"
+                    [style.--brand-color]="integration.color"
+                    [attr.aria-pressed]="activeIntegration() === index"
+                    (click)="selectIntegration(index)"
+                    [attr.aria-label]="integration.name + ', ' + integration.category"
+                  >
+                    <span class="integration-logo">
+                      @if (integration.logo) {
+                        <img [src]="integration.logo" [alt]="integration.name + ' logo'" />
+                      } @else {
+                        <span class="integration-wordmark">{{ integration.wordmark }}</span>
+                      }
+                    </span>
+                    <span class="integration-node-label">{{ integration.name }}</span>
+                  </button>
+                }
+                <div class="integration-hub">
+                  <span class="hub-pulse"></span>
+                  <span class="hub-symbol pos-hub-symbol">▦</span>
+                  <strong>POS SYSTEM</strong>
+                  <small>CONNECTED RETAIL</small>
+                  <span class="hub-ai">SALES · STOCK · ONLINE</span>
+                </div>
+              </div>
+              <div class="integration-detail" aria-live="polite">
+                <div class="integration-detail-top">
+                  <span><i [style.--brand-color]="selectedIntegration().color"></i> {{ selectedIntegration().category }} · INTEGRATION</span>
+                  <span>{{ (activeIntegration() + 1).toString().padStart(2, '0') }} / {{ integrations.length }}</span>
+                </div>
+                <h4>{{ selectedIntegration().name }}</h4>
+                <p>{{ selectedIntegration().description }}</p>
+                <div class="integration-progress" aria-hidden="true">
+                  <span [style.width.%]="((activeIntegration() + 1) / integrations.length) * 100"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="timeline-date">OCT 2024 — MAY 2026<span>AHMEDABAD, INDIA</span></div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-content">
+            <div class="role-heading"><div><h3>Software Developer</h3><span>Shiv InfoTech</span></div></div>
+            <p>
+              Built client web and cloud applications, designing REST APIs and database schemas.
+              Integrated secure payment gateways with card tokenization, implemented push
+              notifications, and worked on Geotab Keyless vehicle workflows.
+            </p>
+            <div class="tag-list"><span>C#</span><span>Web API</span><span>SQL Server</span><span>Card tokenization</span><span>Push notifications</span><span>Geotab Keyless</span></div>
+            <div class="shiv-showcase">
+              <div class="shiv-showcase-heading">
+                <span>PAYMENTS &amp; REAL-TIME EXPERIENCES</span>
+                <span>ENGINEERING HIGHLIGHTS</span>
+              </div>
+              <div class="shiv-feature-grid">
+                <section class="push-panel" aria-label="Animated push notification preview">
+                  <div class="feature-title-row">
+                    <div class="feature-title">
+                      <span class="feature-icon notification-icon" aria-hidden="true">⌁</span>
+                      <span><strong>Push notifications</strong><small>EXPO · REAL-TIME UPDATES</small></span>
+                    </div>
+                    <span class="push-live"><i></i> LIVE</span>
+                  </div>
+                  <div class="notification-stack">
+                    <article class="push-toast toast-one">
+                      <span class="toast-symbol toast-order">✓</span>
+                      <span><strong>Order confirmed</strong><small>Your order is being prepared.</small></span>
+                      <time>now</time>
+                    </article>
+                    <article class="push-toast toast-two">
+                      <span class="toast-symbol toast-payment">₹</span>
+                      <span><strong>Payment received</strong><small>Your transaction was successful.</small></span>
+                      <time>1m</time>
+                    </article>
+                    <article class="push-toast toast-three">
+                      <span class="toast-symbol toast-update">↗</span>
+                      <span><strong>Schedule updated</strong><small>Your upcoming visit has changed.</small></span>
+                      <time>3m</time>
+                    </article>
+                  </div>
+                  <div class="push-footnote"><span class="signal-bars"><i></i><i></i><i></i></span> Timely updates, right when they matter.</div>
+                </section>
+
+                <section class="keyless-panel" aria-label="Geotab Keyless sample interface">
+                  <div class="feature-title-row">
+                    <div class="feature-title">
+                      <span class="geotab-logo" aria-label="Geotab Keyless logo">
+                        <svg viewBox="0 0 32 32" aria-hidden="true">
+                          <path d="M16 3.5 26.8 9.7v12.6L16 28.5 5.2 22.3V9.7L16 3.5Z" />
+                          <circle cx="16" cy="16" r="5.1" />
+                          <path d="M16 10.9v-4m4.4 11.6 3.5 2m-11.8-2-3.5 2m11.8-7.9 3.5-2m-11.8 2-3.5-2" />
+                        </svg>
+                      </span>
+                      <span><strong>Geotab Keyless</strong><small>CONNECTED VEHICLE EXPERIENCE</small></span>
+                    </div>
+                    <span class="sample-badge">UI DEMO</span>
+                  </div>
+
+                  <div class="keyless-map">
+                    <div class="map-grid"></div>
+                    <svg class="map-route" viewBox="0 0 360 150" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="route-underlay" d="M-12 121 C45 120 34 31 105 53 S162 135 218 91 275 45 372 27" />
+                      <path class="route-path" d="M-12 121 C45 120 34 31 105 53 S162 135 218 91 275 45 372 27" />
+                    </svg>
+                    <span class="map-road road-one"></span><span class="map-road road-two"></span>
+                    <span class="map-road road-three"></span>
+                    <span class="map-place place-one">SG HIGHWAY</span>
+                    <span class="map-place place-two">AHMEDABAD</span>
+                    <span class="map-current">
+                      <i></i><span class="location-pulse"></span>
+                    </span>
+                    <span class="map-current-label">CURRENT</span>
+                    <span class="map-pin">⌖</span>
+                    <span class="map-label">SAMPLE MAP · NOT LIVE GPS</span>
+                  </div>
+
+                  <div class="vehicle-stats">
+                    <div class="vehicle-stat">
+                      <span>CURRENT LOCATION</span>
+                      <strong><i class="location-status"></i> Ahmedabad, India</strong>
+                    </div>
+                    <div class="vehicle-stat distance-stat">
+                      <span>TRIP DISTANCE</span>
+                      <strong>18.6 <small>km</small></strong>
+                    </div>
+                  </div>
+                  <div class="keyless-controls">
+                    <button
+                      type="button"
+                      class="trip-toggle"
+                      [class.is-running]="keylessTripActive()"
+                      [attr.aria-pressed]="keylessTripActive()"
+                      [attr.aria-label]="keylessTripActive() ? 'Stop trip and engine' : 'Start trip and engine'"
+                      (click)="toggleKeylessTrip()"
+                    >
+                      <span class="trip-toggle-icon">{{ keylessTripActive() ? 'Ⅱ' : '▶' }}</span>
+                      {{ keylessTripActive() ? 'Stop trip' : 'Start trip' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="engine-toggle"
+                      [class.is-running]="keylessEngineActive()"
+                      [attr.aria-pressed]="keylessEngineActive()"
+                      [attr.aria-label]="keylessEngineActive() ? 'Turn engine off' : 'Start engine'"
+                      (click)="toggleKeylessEngine()"
+                    >
+                      <span class="engine-toggle-icon">{{ keylessEngineActive() ? 'Ⅱ' : '▶' }}</span>
+                      {{ keylessEngineActive() ? 'Engine off' : 'Start engine' }}
+                    </button>
+                    <button
+                      type="button"
+                      class="honk-button"
+                      [class.is-honking]="keylessHonkActive()"
+                      [attr.aria-label]="keylessHonkActive() ? 'Horn sound playing' : 'Play horn sound'"
+                      (click)="triggerKeylessHonk()"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 10v4h3l5 4V6l-5 4H4Z" />
+                        <path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+                      </svg>
+                      {{ keylessHonkActive() ? 'Honk!' : 'Honk' }}
+                    </button>
+                    <span class="trip-status" aria-live="polite">
+                      <i [class.is-running]="keylessTripActive()"></i>
+                      {{ keylessTripActive() ? 'TRIP IN PROGRESS' : 'VEHICLE PARKED' }}
+                    </span>
+                  </div>
+                  <div class="keyless-audio-status" aria-live="polite">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 10v4h3l5 4V6l-5 4H4Z" />
+                      <path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" />
+                    </svg>
+                    <span>{{ keylessSoundStatus() }}</span>
+                  </div>
+                  <p class="demo-disclaimer">Illustrative interface with sample trip data — no live vehicle or location connection.</p>
+                </section>
+              </div>
+              <div class="shiv-capabilities">
+                <span><i>✓</i> Secure payment gateways</span>
+                <span><i>✓</i> Card tokenization</span>
+                <span><i>✓</i> Real-time push updates</span>
+                <span><i>✓</i> Keyless trip workflows</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="timeline-item education-item">
+          <div class="timeline-date">2022 — 2024<span>PUNE, INDIA</span></div>
+          <div class="timeline-marker"><span></span></div>
+          <div class="timeline-content">
+            <div class="role-heading"><div><h3>M.Sc. in Computer Science</h3><span>ASM College of Commerce, Science &amp; Information Technology</span></div><span class="grade-badge">CGPA&nbsp; 7.01</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-decoration"><span>✳</span><i></i><b></b></div>
+      <div class="eyebrow section-kicker"><span>05</span> HAVE A GOOD ONE IN MIND?</div>
+      <h2>Let’s make<br /><span class="serif-accent">something useful.</span></h2>
+      <p>I’m always happy to talk about thoughtful products, interesting problems, and good engineering.</p>
+      <a class="button button-light" href="mailto:saurabh.rane.work@gmail.com">
+        Get in touch <span aria-hidden="true">↗</span>
+      </a>
+      <a class="contact-email" href="mailto:saurabh.rane.work@gmail.com">saurabh.rane.work@gmail.com</a>
+      <span class="contact-scribble" aria-hidden="true">✳</span>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">sr<span>.</span></span>
+      <span class="brand-name">Saurabh Rane</span>
+    </a>
+    <span class="footer-note">Made with care, in Ahmedabad. <span>✳</span></span>
+    <div class="footer-links">
+      <a href="mailto:saurabh.rane.work@gmail.com">EMAIL ↗</a>
+      <a href="tel:+917984293708">CALL ↗</a>
+      <a href="#home">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <section class="bruno-chat" aria-label="Bruno portfolio assistant">
+    @if (brunoOpen()) {
+      <div class="bruno-panel" id="bruno-chat-panel" role="dialog" aria-modal="false" aria-labelledby="bruno-title">
+        <header class="bruno-header">
+          <img class="bruno-avatar" src="/bruno-ai-dog.svg" alt="" />
+          <div class="bruno-heading">
+            <strong id="bruno-title">Bruno</strong>
+            <span><i></i> Portfolio assistant</span>
+          </div>
+          <button class="bruno-close" type="button" aria-label="Close Bruno chat" (click)="closeBruno()">×</button>
+        </header>
+        <div class="bruno-messages" #brunoThread role="log" aria-live="polite" aria-relevant="additions">
+          @for (message of brunoMessages(); track $index) {
+            <div class="bruno-message" [class.is-user]="message.speaker === 'You'">
+              @if (message.speaker === 'Bruno') {
+                <img class="bruno-message-avatar" src="/bruno-ai-dog.svg" alt="" />
+              }
+              <p>{{ message.text }}</p>
+            </div>
+          }
+          @if (brunoMessages().length === 1) {
+            <div class="bruno-suggestions" aria-label="Suggested questions">
+              @for (question of brunoSuggestions; track question) {
+                <button type="button" (click)="askBruno(question)">{{ question }}</button>
+              }
+            </div>
+          }
+        </div>
+        <form class="bruno-form" (submit)="submitBrunoMessage($event)">
+          <label class="sr-only" for="bruno-question">Ask Bruno about Saurabh</label>
+          <input
+            id="bruno-question"
+            type="text"
+            autocomplete="off"
+            placeholder="Ask about experience, Xero…"
+            [value]="brunoDraft()"
+            (input)="updateBrunoDraft($event)"
+          />
+          <button type="submit" aria-label="Send message" [disabled]="!brunoDraft().trim()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9" /></svg>
+          </button>
+        </form>
+        <p class="bruno-note">Answers are based on the information on this portfolio.</p>
+      </div>
+    }
+    <button
+      class="bruno-launcher"
+      type="button"
+      [attr.aria-expanded]="brunoOpen()"
+      [attr.aria-controls]="brunoOpen() ? 'bruno-chat-panel' : null"
+      [attr.aria-label]="brunoOpen() ? 'Close Bruno chat' : 'Chat with Bruno'"
+      (click)="toggleBruno()"
+    >
+      @if (brunoOpen()) {
+        <span class="bruno-launcher-close" aria-hidden="true">×</span>
+      } @else {
+        <img class="bruno-launcher-mark" src="/bruno-ai-dog.svg" alt="" />
+        <span>Ask Bruno</span>
+      }
+    </button>
+  </section>
+</div>

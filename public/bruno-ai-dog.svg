@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title description">
+  <title id="title">Bruno AI dog logo</title>
+  <description id="description">A friendly robot dog face with a purple and cyan AI star</description>
+  <defs>
+    <linearGradient id="bg" x1="20" y1="12" x2="110" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#343d66"/>
+      <stop offset="1" stop-color="#171d38"/>
+    </linearGradient>
+    <linearGradient id="face" x1="38" y1="34" x2="91" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4f1ff"/>
+      <stop offset="1" stop-color="#bbb4ed"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="26" y1="31" x2="39" y2="77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a99aff"/>
+      <stop offset="1" stop-color="#6f67bd"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="#b0a0ff" stroke-width="3"/>
+  <path d="M37 44 25 29c-4-5-12-1-10 5l8 43 18-7Z" fill="url(#ear)" stroke="#d8d0ff" stroke-width="2"/>
+  <path d="M91 44 103 29c4-5 12-1 10 5l-8 43-18-7Z" fill="url(#ear)" stroke="#d8d0ff" stroke-width="2"/>
+  <path d="M42 39c7-8 15-12 22-12s15 4 22 12c9 11 12 29 8 43-4 15-16 24-30 24S38 97 34 82c-4-14-1-32 8-43Z" fill="url(#face)" stroke="#e7e2ff" stroke-width="3"/>
+  <path d="M50 53c4-4 10-4 14 0M78 53c-4-4-10-4-14 0" fill="none" stroke="#242948" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="50" cy="62" r="4" fill="#222745"/>
+  <circle cx="78" cy="62" r="4" fill="#222745"/>
+  <path d="M58 74c3-3 9-3 12 0-1 7-11 7-12 0Z" fill="#242745"/>
+  <path d="M64 80v7m-10 2c6 7 14 7 20 0" fill="none" stroke="#242745" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="64" cy="20" r="6" fill="#82e9ff" stroke="#dffbff" stroke-width="2"/>
+  <path d="m64 5 3.2 8.2L76 16l-8.8 3.2L64 28l-3.2-8.8L52 16l8.8-2.8Z" fill="#82e9ff"/>
+  <circle cx="108" cy="25" r="3" fill="#ff9edb"/>
+</svg>
